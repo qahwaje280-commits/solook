@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأداة رقم 6 (إدارة السلوك)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #3498db;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 5px solid #2980b9;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #2c3e50;
+            border-bottom: 1px solid #3498db;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            background: #3498db;
+            border-bottom: 3px solid white;
+        }
+        
+        .tab:hover {
+            background: #3498db;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 0;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .section-title {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 25px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-size: 20px;
+        }
+        
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .info-item label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .info-item input, .info-item select, .info-item textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .assessment-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+        
+        .assessment-table th {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .assessment-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .assessment-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .warning-sign {
+            font-weight: 500;
+        }
+        
+        .frequency {
+            text-align: center;
+        }
+        
+        .frequency-options {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .frequency-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .frequency-option input[type="radio"] {
+            display: none;
+        }
+        
+        .frequency-option .checkmark {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .frequency-option input[type="radio"]:checked + .checkmark {
+            background-color: #3498db;
+        }
+        
+        .frequency-option input[type="radio"]:checked + .checkmark:after {
+            content: "✓";
+            color: white;
+            font-weight: bold;
+        }
+        
+        .frequency-option:hover .checkmark {
+            border-color: #2980b9;
+        }
+        
+        .frequency-label {
+            font-size: 14px;
+            color: #2c3e50;
+        }
+        
+        .form-section {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .strengths-needs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .box h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .recommendations {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .recommendation-item {
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            border-right: 5px solid #3498db;
+        }
+        
+        .goals-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .goals-header {
+            font-weight: bold;
+            background: #2c3e50;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .goal-item {
+            padding: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .btn-container {
+            padding: 25px;
+            text-align: center;
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 14px 35px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-secondary {
+            background: #2c3e50;
+        }
+        
+        .btn-success {
+            background: #27ae60;
+        }
+        
+        .btn-warning {
+            background: #e67e22;
+        }
+        
+        .btn-danger {
+            background: #e74c3c;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .instructions {
+            padding: 20px;
+            background: #e8f4fc;
+            border-radius: 8px;
+            margin: 20px;
+            border-right: 5px solid #3498db;
+        }
+        
+        .instructions h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ul {
+            padding-right: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .signature-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .signature-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .student-management {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 25px;
+            background: #e8f4fc;
+            border-bottom: 1px solid #c3cfe2;
+        }
+        
+        .student-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .student-selector select {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: #27ae60;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .close {
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        /* تنسيقات قسم إدارة المعلمين */
+        .teachers-list {
+            padding: 20px;
+        }
+        
+        .teachers-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .teachers-table th, .teachers-table td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .teachers-table th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        
+        .teachers-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* تنسيقات قسم سجل الطلاب */
+        .students-record {
+            padding: 20px;
+        }
+        
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .students-table th, .students-table td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .students-table th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        
+        .students-table tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        /* تنسيقات الطباعة */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                font-size: 14px;
+                line-height: 1.4;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+            }
+            
+            header, .student-management, .instructions, .btn-container, .tabs, .modal, .notification {
+                display: none !important;
+            }
+            
+            .section-title {
+                background: white !important;
+                color: black !important;
+                border: 1px solid black;
+                margin-top: 20px;
+                page-break-inside: avoid;
+            }
+            
+            .student-info, .form-section, .assessment-table, .recommendation-item, .box {
+                border: 1px solid #ddd;
+                margin-bottom: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .student-info {
+                display: block;
+                padding: 15px;
+            }
+            
+            .info-item {
+                margin-bottom: 10px;
+            }
+            
+            .info-item label {
+                display: inline-block;
+                width: 200px;
+                font-weight: bold;
+            }
+            
+            .info-item input, .info-item select, .info-item textarea {
+                border: none;
+                background: transparent;
+                padding: 0;
+            }
+            
+            .assessment-table {
+                width: 100%;
+                border: 1px solid black;
+            }
+            
+            .assessment-table th, .assessment-table td {
+                border: 1px solid black;
+                padding: 8px;
+            }
+            
+            .assessment-table th {
+                background: #f0f0f0 !important;
+                color: black !important;
+            }
+            
+            .strengths-needs, .two-column, .signature-box {
+                display: block;
+            }
+            
+            .goals-grid {
+                display: block;
+            }
+            
+            .goals-header, .goal-item {
+                display: block;
+                margin-bottom: 5px;
+            }
+            
+            .btn, .tab, .action-buttons {
+                display: none;
+            }
+            
+            /* تنسيق خاص للبيانات المطبوعة */
+            .print-section {
+                margin-bottom: 20px;
+                page-break-inside: avoid;
+            }
+            
+            .print-section-title {
+                font-weight: bold;
+                font-size: 16px;
+                margin-bottom: 10px;
+                border-bottom: 1px solid #000;
+                padding-bottom: 5px;
+            }
+            
+            .print-data {
+                margin-bottom: 15px;
+            }
+            
+            .print-label {
+                font-weight: bold;
+                display: inline-block;
+                width: 200px;
+            }
+            
+            .print-value {
+                display: inline-block;
+            }
+            
+            /* تنسيق خاص للراديو في الطباعة */
+            .frequency-options {
+                display: flex;
+                justify-content: center;
+            }
+            
+            .frequency-option {
+                margin: 0 10px;
+            }
+            
+            .frequency-option input[type="radio"]:checked + .checkmark:after {
+                content: "✓";
+                color: black;
+                font-weight: bold;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .student-info, .strengths-needs, .two-column, .goals-grid, .signature-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .assessment-table th, .assessment-table td {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+            }
+            
+            .student-management {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .frequency-options {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>الأداة رقم 6 (إدارة السلوك)</h1>
+            <p>نموذج تقييم شامل لسلوك الطلاب وإدارته</p>
+        </header>
+        
+        <!-- تبويبات التنقل -->
+        <div class="tabs">
+            <div class="tab active" data-tab="students">إدارة الطلاب</div>
+            <div class="tab" data-tab="teachers">إدارة المعلمين</div>
+            <div class="tab" data-tab="records">سجل الطلاب</div>
+        </div>
+        
+        <!-- تبويب إدارة الطلاب -->
+        <div class="tab-content active" id="students-tab">
+            <div class="student-management">
+                <div class="student-selector">
+                    <label for="studentList">اختر طالب:</label>
+                    <select id="studentList">
+                        <option value="new">+ إضافة طالب جديد</option>
+                    </select>
+                </div>
+                <div>
+                    <button class="btn btn-warning" onclick="switchStudent('prev')">السابق</button>
+                    <button class="btn btn-success" onclick="switchStudent('next')">التالي</button>
+                </div>
+            </div>
+            
+            <div class="student-info">
+                <div class="info-item">
+                    <label for="studentName">اسم الطالب الرباعي:</label>
+                    <input type="text" id="studentName" placeholder="أدخل اسم الطالب">
+                </div>
+                
+                <div class="info-item">
+                    <label for="class">الصف والشعبة:</label>
+                    <input type="text" id="class" placeholder="أدخل الصف والشعبة">
+                </div>
+                
+                <div class="info-item">
+                    <label for="teacherName">معلم/مربي الصف:</label>
+                    <select id="teacherName">
+                        <option value="">اختر المعلم</option>
+                        <option value="other">إضافة معلم جديد...</option>
+                    </select>
+                    <input type="text" id="newTeacher" placeholder="أدخل اسم المعلم الجديد" style="display: none; margin-top: 8px;">
+                </div>
+                
+                <div class="info-item">
+                    <label for="date">التاريخ:</label>
+                    <input type="date" id="date">
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3>❕ تعليمات التقييم:</h3>
+                <ul>
+                    <li>هذه الأداة مصممة لتقييم سلوك الطلاب وإدارته</li>
+                    <li>اختر التكرار المناسب لكل علامة تحذيرية بناءً على ملاحظتك للطالب</li>
+                    <li>انقر على الدائرة المناسبة للإشارة إلى تكرار كل سلوك</li>
+                    <li>املأ جميع الأقسام للحصول على تقييم شامل</li>
+                    <li>اضغط على زر "حفظ التقييم" عند الانتهاء</li>
+                </ul>
+            </div>
+            
+            <div class="section-title">1. الأسباب الرئيسية التي دعت لإعداد الخطة</div>
+            <div class="form-section">
+                <div class="info-item">
+                    <label for="reasons">وصف الأسباب (يمكن تحديد أكثر من سبب):</label>
+                    <textarea id="reasons" placeholder="وصف الأسباب التي دعت لإعداد هذه الخطة..."></textarea>
+                </div>
+            </div>
+            
+            <div class="section-title">2. نظرة عامة لقدرات الطالب واحتياجاته</div>
+            <div class="form-section">
+                <div class="strengths-needs">
+                    <div class="box">
+                        <h4>أ. نقاط القوة</h4>
+                        <div class="info-item">
+                            <textarea id="strengths" placeholder="اذكر نقاط القوة لدى الطالب..."></textarea>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <h4>ب. المجالات التي يحتاج الطالب فيها إلى مساندة</h4>
+                        <div class="info-item">
+                            <textarea id="needs" placeholder="اذكر المجالات التي يحتاج فيها الطالب إلى الدعم..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-title">3. تقييم العلامات التحذيرية - إدارة السلوك</div>
+            <div class="form-section">
+                <table class="assessment-table">
+                    <thead>
+                        <tr>
+                            <th width="60%">العلامات التحذيرية</th>
+                            <th width="13%">غالباً</th>
+                            <th width="13%">أحياناً</th>
+                            <th width="14%">نادراً</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="warning-sign">1. لديه صعوبات في النوم و كوابيس</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior1" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior1" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior1" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">2. يبدي فقدانا للشهية</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior2" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior2" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior2" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">3. يشعر بالتعب والارهاق</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior3" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior3" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior3" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">4. لديه آلام جسدية</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior4" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior4" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior4" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">5. يواجه صعوبات في التعلم</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior5" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior5" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior5" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">6. لديه صعوبات في التركيز</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior6" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior6" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior6" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">7. يلعب بطريقة عنيفة ومؤذية</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior7" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior7" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior7" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">8. يبدو قليل اللعب مع الآخرين</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior8" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior8" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior8" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">9. يبدي مشاعر الحزن والاكتئاب والقلق</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior9" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior9" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior9" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">10. يشعر بالذنب</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior10" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior10" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior10" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">11. يبدو ضعيف الثقة بالنفس</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior11" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior11" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior11" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">12. يبكي بسهولة</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior12" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior12" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior12" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">13. يبدو قليل الابتسام او الضحك</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior13" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior13" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior13" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">14. لديه مخاوف</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior14" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior14" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior14" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">15. يبلل فراشه</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior15" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior15" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior15" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">16. يمص ابهامه و / او اصابعه</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior16" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior16" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior16" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">17. لديه عنف متزايد</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior17" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior17" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior17" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">18. يظهر سلوكات خطرة</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior18" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior18" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior18" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">19. منعزل ووحيد</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior19" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior19" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior19" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">20. يتردد في الحديث او يبقى صامتا</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior20" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior20" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior20" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="warning-sign">21. مشاركته محدودة</td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior21" value="often">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">غالباً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior21" value="sometimes">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">أحياناً</span>
+                                    </label>
+                                </div>
+                            </td>
+                            <td class="frequency">
+                                <div class="frequency-options">
+                                    <label class="frequency-option">
+                                        <input type="radio" name="behavior21" value="rarely">
+                                        <span class="checkmark"></span>
+                                        <span class="frequency-label">نادراً</span>
+                                    </label>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="section-title">4. توصيات فريق مساندة الطلبة</div>
+            <div class="form-section">
+                <div class="recommendations">
+                    <div class="recommendation-item">
+                        <h4>أ. التعديلات وتكييف بيئة وموارد التعليم والتعلم</h4>
+                        <div class="info-item">
+                            <textarea id="environmentMods" placeholder="وصف التعديلات المطلوبة في البيئة التعليمية..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation-item">
+                        <h4>ب. المساندة الفردية المطلوبة في المدرسة</h4>
+                        <div class="info-item">
+                            <textarea id="individualSupport" placeholder="وصف المساندة الفردية المطلوبة..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation-item">
+                        <h4>ج. الإحالة وخدمات المساندة الإضافية</h4>
+                        <div class="info-item">
+                            <textarea id="additionalServices" placeholder="وصف خدمات المساندة الإضافية المطلوبة..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-title">5. ملاحظات أولياء الأمور</div>
+            <div class="form-section">
+                <div class="info-item">
+                    <textarea id="parentNotes" placeholder="ملاحظات أولياء الأمور حول حالة الطالب..."></textarea>
+                </div>
+            </div>
+            
+            <div class="section-title">6. الأهداف العامة والخاصة للخطة</div>
+            <div class="form-section">
+                <div class="info-item">
+                    <label for="generalGoals">الأهداف العامة:</label>
+                    <textarea id="generalGoals" placeholder="حدد الأهداف العامة للخطة..."></textarea>
+                </div>
+                
+                <h4>الأهداف الخاصة:</h4>
+                <div class="goals-grid">
+                    <div class="goals-header">الهدف</div>
+                    <div class="goals-header">تاريخ البدء</div>
+                    <div class="goals-header">تاريخ الانتهاء</div>
+                    <div class="goals-header">الملاحظات</div>
+                    
+                    <div class="goal-item"><input type="text" placeholder="الهدف الأول" class="goal-text"></div>
+                    <div class="goal-item"><input type="date" class="goal-start"></div>
+                    <div class="goal-item"><input type="date" class="goal-end"></div>
+                    <div class="goal-item"><input type="text" placeholder="ملاحظات" class="goal-notes"></div>
+                    
+                    <div class="goal-item"><input type="text" placeholder="الهدف الثاني" class="goal-text"></div>
+                    <div class="goal-item"><input type="date" class="goal-start"></div>
+                    <div class="goal-item"><input type="date" class="goal-end"></div>
+                    <div class="goal-item"><input type="text" placeholder="ملاحظات" class="goal-notes"></div>
+                    
+                    <div class="goal-item"><input type="text" placeholder="الهدف الثالث" class="goal-text"></div>
+                    <div class="goal-item"><input type="date" class="goal-start"></div>
+                    <div class="goal-item"><input type="date" class="goal-end"></div>
+                    <div class="goal-item"><input type="text" placeholder="ملاحظات" class="goal-notes"></div>
+                </div>
+            </div>
+            
+            <div class="section-title">7. التوقيعات</div>
+            <div class="form-section">
+                <div class="signature-box">
+                    <div class="signature-item">
+                        <label for="teacherSign">اسم المعلم والتوقيع:</label>
+                        <input type="text" id="teacherSign">
+                    </div>
+                    <div class="signature-item">
+                        <label for="supportTeamSign">عضو فريق مساندة الطلبة:</label>
+                        <input type="text" id="supportTeamSign">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <button class="btn" onclick="saveAssessment()">حفظ التقييم</button>
+                <button class="btn btn-secondary" onclick="printAssessment()">طباعة التقييم</button>
+                <button class="btn btn-success" onclick="newStudent()">طالب جديد</button>
+            </div>
+        </div>
+        
+        <!-- تبويب إدارة المعلمين -->
+        <div class="tab-content" id="teachers-tab">
+            <div class="section-title">إدارة المعلمين</div>
+            <div class="teachers-list">
+                <button class="btn btn-success" onclick="showModal('addTeacherModal')">إضافة معلم جديد</button>
+                
+                <table class="teachers-table">
+                    <thead>
+                        <tr>
+                            <th width="70%">اسم المعلم</th>
+                            <th width="30%">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teachersTableBody">
+                        <!-- سيتم ملؤها بالبيانات من JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- تبويب سجل الطلاب -->
+        <div class="tab-content" id="records-tab">
+            <div class="section-title">سجل الطلاب</div>
+            <div class="students-record">
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th width="25%">اسم الطالب</th>
+                            <th width="15%">الصف</th>
+                            <th width="20%">المعلم</th>
+                            <th width="20%">تاريخ التعديل</th>
+                            <th width="20%">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <!-- سيتم ملؤها بالبيانات من JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة طالب جديد -->
+    <div id="addStudentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة طالب جديد</h2>
+                <span class="close" onclick="closeModal('addStudentModal')">&times;</span>
+            </div>
+            <div class="form-group">
+                <label for="newStudentName">اسم الطالب:</label>
+                <input type="text" id="newStudentName" placeholder="أدخل اسم الطالب">
+            </div>
+            <div class="form-group">
+                <label for="newStudentClass">الصف والشعبة:</label>
+                <input type="text" id="newStudentClass" placeholder="أدخل الصف والشعبة">
+            </div>
+            <button class="btn btn-success" onclick="addNewStudent()">إضافة</button>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة معلم جديد -->
+    <div id="addTeacherModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة معلم جديد</h2>
+                <span class="close" onclick="closeModal('addTeacherModal')">&times;</span>
+            </div>
+            <div class="form-group">
+                <label for="newTeacherName">اسم المعلم:</label>
+                <input type="text" id="newTeacherName" placeholder="أدخل اسم المعلم">
+            </div>
+            <button class="btn btn-success" onclick="addNewTeacher()">إضافة</button>
+        </div>
+    </div>
+
+    <!-- نافذة تأكيد الحذف -->
+    <div id="confirmDeleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>تأكيد الحذف</h2>
+                <span class="close" onclick="closeModal('confirmDeleteModal')">&times;</span>
+            </div>
+            <div class="form-group">
+                <p id="deleteMessage">هل أنت متأكد من أنك تريد حذف هذا العنصر؟</p>
+            </div>
+            <div class="btn-container">
+                <button class="btn btn-danger" onclick="confirmDelete()">نعم، احذف</button>
+                <button class="btn btn-secondary" onclick="closeModal('confirmDeleteModal')">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">تم حفظ البيانات بنجاح!</div>
+
+    <script>
+        // بيانات التطبيق
+        let students = JSON.parse(localStorage.getItem('students')) || {};
+        let currentStudentId = null;
+        let teachers = JSON.parse(localStorage.getItem('teachers')) || [];
+        let deleteItem = { type: '', id: '' }; // لتتبع العنصر المراد حذفه
+        
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            // تعيين التاريخ الحالي
+            document.getElementById('date').valueAsDate = new Date();
+            
+            // تحميل قائمة المعلمين
+            loadTeachers();
+            
+            // تحميل قائمة الطلاب
+            loadStudentsList();
+            
+            // إعداد معالج الحدث لإضافة معلم جديد
+            document.getElementById('teacherName').addEventListener('change', function() {
+                if (this.value === 'other') {
+                    showModal('addTeacherModal');
+                }
+            });
+            
+            // إعداد معالج الحدث لقائمة الطلاب
+            document.getElementById('studentList').addEventListener('change', function() {
+                if (this.value === 'new') {
+                    showModal('addStudentModal');
+                } else {
+                    currentStudentId = this.value;
+                    loadStudentData(currentStudentId);
+                }
+            });
+            
+            // إعداد معالج الحدث للتبويبات
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+            
+            // تحميل بيانات التبويبات
+            loadTeachersTab();
+            loadStudentsRecordTab();
+        });
+        
+        // تحميل قائمة المعلمين
+        function loadTeachers() {
+            const teacherSelect = document.getElementById('teacherName');
+            teacherSelect.innerHTML = '<option value="">اختر المعلم</option>';
+            
+            teachers.forEach(teacher => {
+                const option = document.createElement('option');
+                option.value = teacher;
+                option.textContent = teacher;
+                teacherSelect.appendChild(option);
+            });
+            
+            // إضافة خيار إضافة معلم جديد
+            const otherOption = document.createElement('option');
+            otherOption.value = 'other';
+            otherOption.textContent = 'إضافة معلم جديد...';
+            teacherSelect.appendChild(otherOption);
+        }
+        
+        // تحميل قائمة الطلاب
+        function loadStudentsList() {
+            const studentList = document.getElementById('studentList');
+            const currentValue = studentList.value;
+            
+            // الحفاظ على خيار "إضافة طالب جديد"
+            studentList.innerHTML = '<option value="new">+ إضافة طالب جديد</option>';
+            
+            // إضافة الطلاب من التخزين المحلي
+            Object.keys(students).forEach(id => {
+                const option = document.createElement('option');
+                option.value = id;
+                option.textContent = students[id].studentName || 'طالب بدون اسم';
+                studentList.appendChild(option);
+            });
+            
+            // تحديد الطالب الأول إذا كان موجوداً
+            const studentIds = Object.keys(students);
+            if (studentIds.length > 0) {
+                currentStudentId = studentIds[0];
+                studentList.value = currentStudentId;
+                loadStudentData(currentStudentId);
+            }
+        }
+        
+        // تحميل بيانات الطالب
+        function loadStudentData(studentId) {
+            const student = students[studentId];
+            if (!student) return;
+            
+            document.getElementById('studentName').value = student.studentName || '';
+            document.getElementById('class').value = student.studentClass || '';
+            document.getElementById('teacherName').value = student.teacherName || '';
+            document.getElementById('date').value = student.date || new Date().toISOString().split('T')[0];
+            document.getElementById('reasons').value = student.reasons || '';
+            document.getElementById('strengths').value = student.strengths || '';
+            document.getElementById('needs').value = student.needs || '';
+            document.getElementById('environmentMods').value = student.environmentMods || '';
+            document.getElementById('individualSupport').value = student.individualSupport || '';
+            document.getElementById('additionalServices').value = student.additionalServices || '';
+            document.getElementById('parentNotes').value = student.parentNotes || '';
+            document.getElementById('generalGoals').value = student.generalGoals || '';
+            document.getElementById('teacherSign').value = student.teacherSign || '';
+            document.getElementById('supportTeamSign').value = student.supportTeamSign || '';
+            
+            // تحميل الأهداف الخاصة
+            if (student.goals) {
+                const goalInputs = document.querySelectorAll('.goal-text, .goal-start, .goal-end, .goal-notes');
+                goalInputs.forEach(input => input.value = '');
+                
+                student.goals.forEach((goal, index) => {
+                    const goalIndex = index * 4;
+                    if (goalIndex < goalInputs.length - 3) {
+                        document.querySelectorAll('.goal-text')[index].value = goal.text || '';
+                        document.querySelectorAll('.goal-start')[index].value = goal.startDate || '';
+                        document.querySelectorAll('.goal-end')[index].value = goal.endDate || '';
+                        document.querySelectorAll('.goal-notes')[index].value = goal.notes || '';
+                    }
+                });
+            }
+            
+            // تحميل نتائج التقييم (الراديو)
+            if (student.assessmentResults) {
+                student.assessmentResults.forEach((result, index) => {
+                    const radioName = `behavior${index+1}`;
+                    const radios = document.querySelectorAll(`input[name="${radioName}"]`);
+                    
+                    radios.forEach(radio => {
+                        if (radio.value === result.frequency) {
+                            radio.checked = true;
+                        }
+                    });
+                });
+            }
+        }
+        
+        // حفظ التقييم
+        function saveAssessment() {
+            if (!currentStudentId) {
+                alert('يرجى اختيار طالب أولاً');
+                return;
+            }
+            
+            // جمع بيانات النموذج
+            const studentData = {
+                studentName: document.getElementById('studentName').value,
+                studentClass: document.getElementById('class').value,
+                teacherName: document.getElementById('teacherName').value,
+                date: document.getElementById('date').value,
+                reasons: document.getElementById('reasons').value,
+                strengths: document.getElementById('strengths').value,
+                needs: document.getElementById('needs').value,
+                environmentMods: document.getElementById('environmentMods').value,
+                individualSupport: document.getElementById('individualSupport').value,
+                additionalServices: document.getElementById('additionalServices').value,
+                parentNotes: document.getElementById('parentNotes').value,
+                generalGoals: document.getElementById('generalGoals').value,
+                teacherSign: document.getElementById('teacherSign').value,
+                supportTeamSign: document.getElementById('supportTeamSign').value,
+                lastUpdated: new Date().toISOString(),
+                goals: [],
+                assessmentResults: []
+            };
+            
+            // جمع الأهداف
+            const goalTexts = document.querySelectorAll('.goal-text');
+            const goalStarts = document.querySelectorAll('.goal-start');
+            const goalEnds = document.querySelectorAll('.goal-end');
+            const goalNotes = document.querySelectorAll('.goal-notes');
+            
+            for (let i = 0; i < goalTexts.length; i++) {
+                if (goalTexts[i].value.trim() !== '') {
+                    studentData.goals.push({
+                        text: goalTexts[i].value,
+                        startDate: goalStarts[i].value,
+                        endDate: goalEnds[i].value,
+                        notes: goalNotes[i].value
+                    });
+                }
+            }
+            
+            // جمع نتائج التقييم (الراديو)
+            for (let i = 1; i <= 21; i++) {
+                const radioName = `behavior${i}`;
+                const selectedRadio = document.querySelector(`input[name="${radioName}"]:checked`);
+                
+                if (selectedRadio) {
+                    const signElement = document.querySelector(`input[name="${radioName}"]`).closest('tr').querySelector('.warning-sign');
+                    
+                    studentData.assessmentResults.push({
+                        sign: signElement.textContent,
+                        frequency: selectedRadio.value
+                    });
+                }
+            }
+            
+            // حفظ البيانات
+            students[currentStudentId] = studentData;
+            localStorage.setItem('students', JSON.stringify(students));
+            
+            // تحديث سجل الطلاب
+            loadStudentsRecordTab();
+            
+            showNotification('تم حفظ البيانات بنجاح!');
+        }
+        
+        // إضافة طالب جديد
+        function addNewStudent() {
+            const name = document.getElementById('newStudentName').value.trim();
+            const studentClass = document.getElementById('newStudentClass').value.trim();
+            
+            if (!name) {
+                alert('يرجى إدخال اسم الطالب');
+                return;
+            }
+            
+            const newId = 'student_' + Date.now();
+            students[newId] = {
+                studentName: name,
+                studentClass: studentClass,
+                lastUpdated: new Date().toISOString()
+            };
+            
+            localStorage.setItem('students', JSON.stringify(students));
+            
+            // تحديث القائمة وتحديد الطالب الجديد
+            loadStudentsList();
+            document.getElementById('studentList').value = newId;
+            currentStudentId = newId;
+            loadStudentData(newId);
+            
+            // تحديث سجل الطلاب
+            loadStudentsRecordTab();
+            
+            closeModal('addStudentModal');
+            showNotification('تم إضافة الطالب بنجاح!');
+        }
+        
+        // إضافة معلم جديد
+        function addNewTeacher() {
+            const name = document.getElementById('newTeacherName').value.trim();
+            
+            if (!name) {
+                alert('يرجى إدخال اسم المعلم');
+                return;
+            }
+            
+            if (!teachers.includes(name)) {
+                teachers.push(name);
+                localStorage.setItem('teachers', JSON.stringify(teachers));
+                
+                // تحديث قائمة المعلمين
+                loadTeachers();
+                document.getElementById('teacherName').value = name;
+                
+                // تحديث تبويب المعلمين
+                loadTeachersTab();
+                
+                closeModal('addTeacherModal');
+                showNotification('تم إضافة المعلم بنجاح!');
+            } else {
+                alert('هذا المعلم موجود بالفعل!');
+            }
+        }
+        
+        // إنشاء طالب جديد
+        function newStudent() {
+            showModal('addStudentModal');
+        }
+        
+        // التنقل بين الطلاب
+        function switchStudent(direction) {
+            const studentIds = Object.keys(students);
+            if (studentIds.length === 0) return;
+            
+            let currentIndex = studentIds.indexOf(currentStudentId);
+            
+            if (direction === 'next') {
+                currentIndex = (currentIndex + 1) % studentIds.length;
+            } else if (direction === 'prev') {
+                currentIndex = (currentIndex - 1 + studentIds.length) % studentIds.length;
+            }
+            
+            currentStudentId = studentIds[currentIndex];
+            document.getElementById('studentList').value = currentStudentId;
+            loadStudentData(currentStudentId);
+        }
+        
+        // تحميل تبويب المعلمين
+        function loadTeachersTab() {
+            const teachersTableBody = document.getElementById('teachersTableBody');
+            teachersTableBody.innerHTML = '';
+            
+            if (teachers.length === 0) {
+                teachersTableBody.innerHTML = '<tr><td colspan="2" style="text-align: center;">لا توجد معلمين مضافين</td></tr>';
+                return;
+            }
+            
+            teachers.forEach((teacher, index) => {
+                const row = document.createElement('tr');
+                
+                const nameCell = document.createElement('td');
+                nameCell.textContent = teacher;
+                
+                const actionsCell = document.createElement('td');
+                actionsCell.className = 'action-buttons';
+                
+                const deleteButton = document.createElement('button');
+                deleteButton.className = 'btn btn-danger';
+                deleteButton.textContent = 'حذف';
+                deleteButton.onclick = function() {
+                    confirmDeleteItem('teacher', index, teacher);
+                };
+                
+                actionsCell.appendChild(deleteButton);
+                
+                row.appendChild(nameCell);
+                row.appendChild(actionsCell);
+                
+                teachersTableBody.appendChild(row);
+            });
+        }
+        
+        // تحميل تبويب سجل الطلاب
+        function loadStudentsRecordTab() {
+            const studentsTableBody = document.getElementById('studentsTableBody');
+            studentsTableBody.innerHTML = '';
+            
+            const studentIds = Object.keys(students);
+            if (studentIds.length === 0) {
+                studentsTableBody.innerHTML = '<tr><td colspan="5" style="text-align: center;">لا توجد طلاب مضافين</td></tr>';
+                return;
+            }
+            
+            studentIds.forEach(id => {
+                const student = students[id];
+                const row = document.createElement('tr');
+                
+                const nameCell = document.createElement('td');
+                nameCell.textContent = student.studentName || 'طالب بدون اسم';
+                
+                const classCell = document.createElement('td');
+                classCell.textContent = student.studentClass || '';
+                
+                const teacherCell = document.createElement('td');
+                teacherCell.textContent = student.teacherName || '';
+                
+                const dateCell = document.createElement('td');
+                if (student.lastUpdated) {
+                    const date = new Date(student.lastUpdated);
+                    dateCell.textContent = date.toLocaleDateString('ar-SA');
+                } else {
+                    dateCell.textContent = '';
+                }
+                
+                const actionsCell = document.createElement('td');
+                actionsCell.className = 'action-buttons';
+                
+                const editButton = document.createElement('button');
+                editButton.className = 'btn btn-warning';
+                editButton.textContent = 'تعديل';
+                editButton.onclick = function() {
+                    switchTab('students');
+                    currentStudentId = id;
+                    document.getElementById('studentList').value = id;
+                    loadStudentData(id);
+                };
+                
+                const printButton = document.createElement('button');
+                printButton.className = 'btn btn-secondary';
+                printButton.textContent = 'طباعة';
+                printButton.onclick = function() {
+                    currentStudentId = id;
+                    document.getElementById('studentList').value = id;
+                    loadStudentData(id);
+                    printAssessment();
+                };
+                
+                const deleteButton = document.createElement('button');
+                deleteButton.className = 'btn btn-danger';
+                deleteButton.textContent = 'حذف';
+                deleteButton.onclick = function() {
+                    confirmDeleteItem('student', id, student.studentName || 'طالب بدون اسم');
+                };
+                
+                actionsCell.appendChild(editButton);
+                actionsCell.appendChild(printButton);
+                actionsCell.appendChild(deleteButton);
+                
+                row.appendChild(nameCell);
+                row.appendChild(classCell);
+                row.appendChild(teacherCell);
+                row.appendChild(dateCell);
+                row.appendChild(actionsCell);
+                
+                studentsTableBody.appendChild(row);
+            });
+        }
+        
+        // تأكيد حذف عنصر
+        function confirmDeleteItem(type, id, name) {
+            deleteItem.type = type;
+            deleteItem.id = id;
+            
+            let message = '';
+            if (type === 'teacher') {
+                message = `هل أنت متأكد من أنك تريد حذف المعلم "${name}"؟`;
+            } else if (type === 'student') {
+                message = `هل أنت متأكد من أنك تريد حذف الطالب "${name}"؟`;
+            }
+            
+            document.getElementById('deleteMessage').textContent = message;
+            showModal('confirmDeleteModal');
+        }
+        
+        // تنفيذ الحذف بعد التأكيد
+        function confirmDelete() {
+            if (deleteItem.type === 'teacher') {
+                // حذف المعلم
+                teachers.splice(deleteItem.id, 1);
+                localStorage.setItem('teachers', JSON.stringify(teachers));
+                
+                // تحديث القوائم
+                loadTeachers();
+                loadTeachersTab();
+                
+                showNotification('تم حذف المعلم بنجاح!');
+                
+            } else if (deleteItem.type === 'student') {
+                // حذف الطالب
+                delete students[deleteItem.id];
+                localStorage.setItem('students', JSON.stringify(students));
+                
+                // تحديث القوائم
+                loadStudentsList();
+                loadStudentsRecordTab();
+                
+                // إذا كان الطالب المحذوف هو الحالي، ننتقل لطالب آخر
+                if (currentStudentId === deleteItem.id) {
+                    const studentIds = Object.keys(students);
+                    if (studentIds.length > 0) {
+                        currentStudentId = studentIds[0];
+                        document.getElementById('studentList').value = currentStudentId;
+                        loadStudentData(currentStudentId);
+                    } else {
+                        currentStudentId = null;
+                        document.getElementById('studentList').value = 'new';
+                        // مسح النموذج
+                        document.getElementById('studentName').value = '';
+                        document.getElementById('class').value = '';
+                        // ... إلخ
+                    }
+                }
+                
+                showNotification('تم حذف الطالب بنجاح!');
+            }
+            
+            closeModal('confirmDeleteModal');
+        }
+        
+        // تبديل التبويبات
+        function switchTab(tabId) {
+            // إخفاء جميع التبويبات
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // إلغاء تنشيط جميع أزرار التبويب
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // عرض التبويب المطلوب
+            document.getElementById(`${tabId}-tab`).classList.add('active');
+            
+            // تنشيط زر التبويب المطلوب
+            document.querySelector(`.tab[data-tab="${tabId}"]`).classList.add('active');
+            
+            // إذا كان التبويب هو سجل الطلاب، نقوم بتحديث البيانات
+            if (tabId === 'records') {
+                loadStudentsRecordTab();
+            }
+        }
+        
+        // طباعة التقييم
+        function printAssessment() {
+            window.print();
+        }
+        
+        // عرض الإشعار
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // عرض النافذة المنبثقة
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+        
+        // إغلاق النافذة المنبثقة
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+    </script>
+</body>
+</html>
